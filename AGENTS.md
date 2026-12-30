@@ -15,3 +15,4 @@ Clone do [TabNews](https://tabnews.com.br) feito para o [curso.dev](https://curs
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
+- `npm test`: faz o build, sobe o servidor, roda os testes com Vitest e desliga o servidor
