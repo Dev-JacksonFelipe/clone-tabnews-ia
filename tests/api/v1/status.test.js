@@ -26,7 +26,3 @@ test("GET /api/v1/status retorna a data atual e o status do banco", async () => 
     database.max_connections,
   );
 });
-
-test("GET /api/v1/status responde (sem expect, de propósito)", async () => {
-  await fetch(`${baseUrl}/api/v1/status`);
-});
