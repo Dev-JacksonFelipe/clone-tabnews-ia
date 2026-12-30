@@ -5,12 +5,18 @@ import { createServer } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
-// O Vitest define NODE_ENV=test, mas o build e o servidor são de produção.
-const env = { ...process.env, NODE_ENV: "production" };
-
 const STARTUP_TIMEOUT_MS = 30_000;
 
 export default async function setup({ provide }) {
+  // O `next start` não lê o .env.development, então as credenciais do banco
+  // são carregadas aqui, para o servidor e para os testes.
+  process.loadEnvFile(".env.development");
+  execFileSync("docker", ["compose", "up", "-d", "--wait"], {
+    stdio: "inherit",
+  });
+
+  // O Vitest define NODE_ENV=test, mas o build e o servidor são de produção.
+  const env = { ...process.env, NODE_ENV: "production" };
   execFileSync(process.execPath, [nextBin, "build"], { stdio: "inherit", env });
 
   const port = await getFreePort();
